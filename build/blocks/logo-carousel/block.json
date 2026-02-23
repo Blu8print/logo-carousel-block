@@ -1,0 +1,61 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "logo-carousel-block/carousel",
+  "version": "1.0.0",
+  "title": "Logo Carousel",
+  "category": "logo-carousel-block",
+  "description": "A lightweight, dependency-free Gutenberg block for infinite logo carousels. No jQuery, no bloat — just smooth animation with full client control from the WordPress editor.",
+  "keywords": [
+    "logo",
+    "carousel",
+    "scroller",
+    "brands"
+  ],
+  "textdomain": "logo-carousel-block",
+  "attributes": {
+    "logos": {
+      "type": "array",
+      "default": []
+    },
+    "autoScroll": {
+      "type": "boolean",
+      "default": true
+    },
+    "scrollSpeed": {
+      "type": "number",
+      "default": 30
+    },
+    "logosPerView": {
+      "type": "object",
+      "default": {
+        "desktop": 4,
+        "tablet": 3,
+        "mobile": 2
+      }
+    },
+    "logoHeight": {
+      "type": "number",
+      "default": 80
+    },
+    "hoverEffect": {
+      "type": "string",
+      "default": "scale"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js",
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full",
+      "center"
+    ],
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  }
+}

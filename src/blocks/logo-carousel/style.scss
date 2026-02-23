@@ -1,0 +1,254 @@
+// Logo Carousel Block Styles
+// Shared between editor and frontend
+
+:root {
+    --lcb-primary-color: #007cba;
+    --lcb-border-color: #ddd;
+    --lcb-transition: all 0.3s ease;
+}
+
+// Main block wrapper
+.wp-block-logo-carousel-block-carousel {
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+    min-width: 0; // Prevents CSS Grid/flex parents from inflating beyond their cell
+
+    // Scroller wrapper
+    .lcb-scroller-wrapper {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        min-width: 0;
+    }
+
+    // Container clips the track
+    .lcb-container {
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+    }
+
+    // Track holds all logos in a row — JS sets transform directly each frame
+    .lcb-track {
+        display: flex;
+        align-items: center;
+        will-change: transform;
+        transition: none !important; // Prevent theme "transition: all" from interfering
+    }
+
+    // Individual logo items
+    .lcb-logo-item {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        box-sizing: border-box;
+        position: relative;
+        transition: none !important; // Prevent theme transitions on JS-driven width changes
+
+        // Logo image container with explicit height
+        .lcb-logo-image {
+            width: 100%;
+            height: 80px; // fallback; overridden by inline style from attribute
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            box-sizing: border-box;
+            position: relative;
+
+            img {
+                max-width: 100%;
+                max-height: 100%;
+                width: auto;
+                height: auto;
+                object-fit: contain;
+                transition: var(--lcb-transition);
+            }
+
+            // Links fill the image container
+            a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                height: 100%;
+                text-decoration: none;
+                cursor: pointer;
+
+                &:focus {
+                    outline: 2px solid var(--lcb-primary-color);
+                    outline-offset: 2px;
+                }
+            }
+        }
+    }
+}
+
+// Hover Effects
+.wp-block-logo-carousel-block-carousel {
+    .lcb-logo-item.hover-scale .lcb-logo-image img {
+        &:hover { transform: scale(1.1); }
+    }
+
+    .lcb-logo-item.hover-fade .lcb-logo-image img {
+        &:hover { opacity: 0.7; }
+    }
+
+    .lcb-logo-item.hover-brighten .lcb-logo-image img {
+        &:hover { filter: brightness(1.2); }
+    }
+
+    // Apply hover effects to linked logos too
+    .lcb-logo-item.hover-scale.has-link .lcb-logo-image a:hover img {
+        transform: scale(1.1);
+    }
+
+    .lcb-logo-item.hover-fade.has-link .lcb-logo-image a:hover img {
+        opacity: 0.7;
+    }
+
+    .lcb-logo-item.hover-brighten.has-link .lcb-logo-image a:hover img {
+        filter: brightness(1.2);
+    }
+}
+
+// Alignment support
+.wp-block-logo-carousel-block-carousel.alignwide {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1200px;
+}
+
+.wp-block-logo-carousel-block-carousel.alignfull {
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    max-width: none;
+    width: 100vw;
+}
+
+// Editor-specific styles
+.block-editor .wp-block-logo-carousel-block-carousel {
+
+    .lcb-placeholder {
+        background: #f9f9f9;
+        border: 2px dashed var(--lcb-border-color);
+        border-radius: 8px;
+        padding: 60px 20px;
+        text-align: center;
+
+        .components-button {
+            margin-bottom: 16px;
+        }
+
+        p {
+            color: #666;
+            font-style: italic;
+            margin: 0;
+            font-size: 14px;
+        }
+    }
+
+    .lcb-logo-item.lcb-editor-item {
+        background: #fff;
+        border: 1px solid var(--lcb-border-color);
+        border-radius: 4px;
+        margin: 0 5px;
+        min-width: 120px;
+
+        &:hover {
+            border-color: var(--lcb-primary-color);
+            box-shadow: 0 2px 8px rgba(0, 124, 186, 0.15);
+        }
+
+        .lcb-logo-controls {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            z-index: 10;
+
+            .lcb-remove-logo {
+                background: rgba(255, 255, 255, 0.9);
+                border-radius: 50%;
+                width: 30px;
+                height: 30px;
+                min-width: 30px;
+                padding: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                &:hover {
+                    background: #fff;
+                    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+                }
+            }
+        }
+    }
+
+    .lcb-link-indicator {
+        position: absolute;
+        top: 5px;
+        left: 5px;
+        background: rgba(0, 124, 186, 0.9);
+        color: white;
+        font-size: 12px;
+        padding: 2px 4px;
+        border-radius: 3px;
+        z-index: 5;
+    }
+}
+
+// Responsive
+@media (max-width: 1024px) {
+    .wp-block-logo-carousel-block-carousel {
+        padding: 0 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .wp-block-logo-carousel-block-carousel {
+        padding: 0 10px;
+    }
+
+    .block-editor .wp-block-logo-carousel-block-carousel {
+        .lcb-logo-item.lcb-editor-item {
+            min-width: 100px;
+        }
+    }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+    .block-editor .wp-block-logo-carousel-block-carousel {
+        .lcb-placeholder {
+            background: #2c2c2c;
+            border-color: #555;
+
+            p { color: #ccc; }
+        }
+
+        .lcb-logo-item.lcb-editor-item {
+            background: #2c2c2c;
+            border-color: #555;
+        }
+    }
+}
+
+// Print
+@media print {
+    .wp-block-logo-carousel-block-carousel {
+        .lcb-track {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            transform: none !important;
+        }
+
+        .lcb-logo-item {
+            flex: 0 0 25% !important;
+            break-inside: avoid;
+        }
+    }
+}

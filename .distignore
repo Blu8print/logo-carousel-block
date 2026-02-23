@@ -1,0 +1,8 @@
+.claude
+.distignore
+.gitignore
+node_modules
+package.json
+package-lock.json
+src
+webpack.config.js
